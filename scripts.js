@@ -225,4 +225,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
+  /* ─── 8. PROJECTS FILTERING ──────────────────────────────── */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  if (filterBtns.length > 0 && projectCards.length > 0) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active class
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Filter cards with smooth animation
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const shouldShow = (filter === 'all') || (category === filter);
+
+          if (shouldShow) {
+            card.classList.remove('card-hidden');
+            card.classList.add('visible');
+          } else {
+            card.classList.add('card-hidden');
+          }
+        });
+      });
+    });
+  }
+
 }); // DOMContentLoaded
